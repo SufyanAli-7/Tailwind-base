@@ -1,10 +1,10 @@
 import { Space } from "antd"
 import React from "react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 
 const Navbar = () => {
     const [open, setOpen] = React.useState(false)
-
+    const navigate = useNavigate()
     return (
         <nav className="flex items-center justify-between px-6 md:px-16 lg:px-24 xl:px-32 py-4 border-b border-gray-300 bg-white relative transition-all">
 
@@ -34,10 +34,10 @@ const Navbar = () => {
                 </div> */}
                 
                 <Space size="small">
-                    <button className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
+                    <button onClick={() => navigate("/auth/login")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
                     Login
                 </button>
-                <button className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
+                <button onClick={() => navigate("/auth/register")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
                     Register 
                 </button>
                 </Space>
@@ -58,10 +58,10 @@ const Navbar = () => {
                 <Link to="/about" className="block">About</Link>
                 <Link to="/contact" className="block">Contact</Link>
                 <Space size="small" className="mt-4">
-                    <button className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
+                    <button onClick={() => navigate("/auth/login")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
                     Login
                 </button>
-                <button className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
+                <button onClick={() => navigate("/auth/register")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
                     Register 
                 </button>
                 </Space>
