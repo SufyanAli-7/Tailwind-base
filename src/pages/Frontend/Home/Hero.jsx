@@ -1,5 +1,6 @@
 import { Button, Col, Row, Typography } from "antd"
 import React from "react"
+import sound from "@/assets/faaah.mp3"
 
 const { Title, Paragraph } = Typography
 
@@ -7,6 +8,14 @@ const { Title, Paragraph } = Typography
 const Hero = () => {
    
   const [user, setUser] = React.useState({})
+  const audioRef = React.useRef(null)
+
+  const playAudio = () => {
+    if (audioRef.current) {
+      audioRef.current.play()
+    }
+  }
+
 
   React.useEffect(() => {
     const user = JSON.parse(localStorage.getItem("user"))
@@ -27,9 +36,10 @@ const Hero = () => {
             <Paragraph className="text-lg  mt-4">
               I'm a passionate developer specializing in frontend development. Explore my projects and skills below.
             </Paragraph>
-            <Button type="primary" size="large" className="mt-6">
+            <Button type="primary" size="large" className="mt-6" onClick={playAudio}>
               View My Work
             </Button>            
+            <audio ref={audioRef} src={sound}></audio>
           </Col>
         </Row>
       </div>

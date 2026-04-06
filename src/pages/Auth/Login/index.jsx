@@ -1,3 +1,4 @@
+import { useAuthContext } from "@/context/Auth"
 import { Button, Col, Form, Input, message, Row, Typography } from "antd"
 import React, { useState } from "react"
 import { useNavigate } from "react-router-dom"
@@ -10,6 +11,7 @@ const initialState = {
 }
 
 const Login = () => {
+  const {setIsAuth, setUser} = useAuthContext()
   const [state , setState] = useState(initialState)
   const [isProcessing , setIsProcessing] = useState(false)
   const navigate = useNavigate()
@@ -39,7 +41,11 @@ const Login = () => {
           setIsProcessing(false)
           return message.error("Invalid email or password")
         }
+
         localStorage.setItem("user", JSON.stringify(user))
+
+        setIsAuth(true)
+        setUser(user)
 
         setTimeout(() => {
           setIsProcessing(false)

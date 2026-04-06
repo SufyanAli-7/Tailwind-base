@@ -1,30 +1,32 @@
+import { useAuthContext } from "@/context/Auth"
 import { Space } from "antd"
 import React from "react"
 import { Link, useNavigate } from "react-router-dom"
 
 const Navbar = () => {
     const [open, setOpen] = React.useState(false)
-    const [isAuth, setIsAuth] = React.useState(false)
-    const [user, setUser] = React.useState({})
+    // const [isAuth, setIsAuth] = React.useState(false)
+    const {isAuth, handleLogout} = useAuthContext()
+    // const [user, setUser] = React.useState({})
     const navigate = useNavigate()
 
 
-    React.useEffect(() => {
-        const user = JSON.parse(localStorage.getItem("user"))
-        if (user) {
-            setIsAuth(true)
-            setUser(user)
-        } else {
-            setIsAuth(false)
-            setUser({})
-        }
-    }, [])
+    // React.useEffect(() => {
+    //     const user = JSON.parse(localStorage.getItem("user"))
+    //     if (user) {
+    //         setIsAuth(true)
+    //         setUser(user)
+    //     } else {
+    //         setIsAuth(false)
+    //         setUser({})
+    //     }
+    // }, [])
 
-    const handleLogout = () => {
-        setIsAuth(false)
-        setUser({})
-        localStorage.removeItem("user")
-    }
+    // const handleLogout = () => {
+    //     setIsAuth(false)
+    //     setUser({})
+    //     localStorage.removeItem("user")
+    // }
 
 
     return (
