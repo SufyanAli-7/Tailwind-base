@@ -1,9 +1,14 @@
-import { Link } from "react-router-dom"
+// import { Link } from "react-router-dom"
+import LottieModule from "lottie-react"
+import pageNotFund from "@/assets/404 error page with cat.json"
+
+const Lottie = LottieModule?.default ?? LottieModule
 
 const Page404 = () => {
     return (
-        <main className="mt-10">
-            <div className="flex flex-col items-center justify-center text-sm max-md:px-4">
+        <main className="flex items-center justify-center gap-16">
+            <Lottie animationData={pageNotFund} loop={true} style={{ width: "400px" }} />
+            {/* <div className="flex flex-col items-center justify-center text-sm max-md:px-4">
                 <h1 className="text-8xl md:text-9xl font-bold text-indigo-500">404</h1>
                 <div className="h-1 w-16 rounded bg-indigo-500 my-5 md:my-7"></div>
                 <p className="text-2xl md:text-3xl font-bold text-gray-800">Page Not Found</p>
@@ -16,7 +21,7 @@ const Page404 = () => {
                         Contact support
                     </Link>
                 </div>
-            </div>
+            </div> */}
         </main>
     )
 }

@@ -4,7 +4,29 @@ import { Link, useNavigate } from "react-router-dom"
 
 const Navbar = () => {
     const [open, setOpen] = React.useState(false)
+    const [isAuth, setIsAuth] = React.useState(false)
+    const [user, setUser] = React.useState({})
     const navigate = useNavigate()
+
+
+    React.useEffect(() => {
+        const user = JSON.parse(localStorage.getItem("user"))
+        if (user) {
+            setIsAuth(true)
+            setUser(user)
+        } else {
+            setIsAuth(false)
+            setUser({})
+        }
+    }, [])
+
+    const handleLogout = () => {
+        setIsAuth(false)
+        setUser({})
+        localStorage.removeItem("user")
+    }
+
+
     return (
         <nav className="flex items-center justify-between px-6 md:px-16 lg:px-24 xl:px-32 py-4 border-b border-gray-300 bg-white relative transition-all">
 
@@ -32,14 +54,25 @@ const Navbar = () => {
                     </svg>
                     <button className="absolute -top-2 -right-3 text-xs text-white bg-indigo-500 w-[18px] h-[18px] rounded-full">3</button>
                 </div> */}
-                
+
                 <Space size="small">
-                    <button onClick={() => navigate("/auth/login")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
-                    Login
-                </button>
-                <button onClick={() => navigate("/auth/register")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
-                    Register 
-                </button>
+                    {(!isAuth)
+                        ? <> <button onClick={() => navigate("/auth/login")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
+                            Login
+                        </button>
+                            <button onClick={() => navigate("/auth/register")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
+                                Register
+                            </button>
+                        </>
+                        : <>
+                            <button onClick={() => navigate("/Dashboard")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
+                                Dashboard
+                            </button>
+                            <button onClick={handleLogout} className="cursor-pointer px-8 py-2 bg-red-500 hover:bg-red-600 transition text-white rounded-full">
+                                Logout
+                            </button>
+                        </>
+                    }
                 </Space>
             </div>
 
@@ -58,12 +91,23 @@ const Navbar = () => {
                 <Link to="/about" className="block">About</Link>
                 <Link to="/contact" className="block">Contact</Link>
                 <Space size="small" className="mt-4">
-                    <button onClick={() => navigate("/auth/login")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
-                    Login
-                </button>
-                <button onClick={() => navigate("/auth/register")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
-                    Register 
-                </button>
+                    {(!isAuth)
+                        ? <> <button onClick={() => navigate("/auth/login")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
+                            Login
+                        </button>
+                            <button onClick={() => navigate("/auth/register")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
+                                Register
+                            </button>
+                        </>
+                        : <>
+                            <button onClick={() => navigate("/Dashboard")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
+                                Dashboard
+                            </button>
+                            <button onClick={handleLogout} className="cursor-pointer px-8 py-2 bg-red-500 hover:bg-red-600 transition text-white rounded-full">
+                                Logout
+                            </button>
+                        </>
+                    }
                 </Space>
             </div>
 

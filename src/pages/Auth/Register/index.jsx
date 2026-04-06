@@ -1,5 +1,6 @@
 import { Button, Col, Form, Input, message, Row, Typography } from "antd"
 import React, { useState } from "react"
+import { useNavigate } from "react-router-dom"
 
 const { Title } = Typography
 
@@ -13,6 +14,7 @@ const initialState = {
 const Register = () => {
   const [state , setState] = useState(initialState)
   const [isProcessing , setIsProcessing] = useState(false)
+  const navigate = useNavigate()
 
 
   const handleChange = (e) => {
@@ -62,7 +64,8 @@ const Register = () => {
         
         setTimeout(() => {
           setIsProcessing(false)
-          message.success("Registration successful")          
+          message.success("Registration successful")
+          navigate("/auth/login")          
         }, 1000)
         
   }
